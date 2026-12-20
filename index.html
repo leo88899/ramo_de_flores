@@ -43,6 +43,8 @@
             display: block;
         }
 
+        /* Botón para abrir la carta */
+
         .boton-carta {
             background: #171018;
             color: #ffdbeb;
@@ -52,7 +54,22 @@
             font-family: monospace;
             font-size: 15px;
             cursor: pointer;
-            transition: 0.3s;
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+
+            transition:
+                opacity 1.5s ease,
+                transform 1.5s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .boton-carta.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
         }
 
         .boton-carta:hover {
@@ -75,9 +92,12 @@
             cursor: pointer;
         }
 
+        /* Diseño de la carta */
+
         dialog {
             width: 92%;
             max-width: 590px;
+            max-height: 88vh;
             max-height: 88dvh;
             padding: 0;
             border: none;
@@ -160,6 +180,8 @@
             letter-spacing: 8px;
         }
 
+        /* Animaciones */
+
         @keyframes abrirCarta {
             from {
                 opacity: 0;
@@ -182,6 +204,8 @@
             }
         }
 
+        /* Adaptación para celulares */
+
         @media (max-width: 600px) {
             .carta {
                 padding: 24px;
@@ -201,6 +225,10 @@
             .estrella {
                 animation: none;
             }
+
+            .boton-carta {
+                transition: none;
+            }
         }
     </style>
 </head>
@@ -215,7 +243,6 @@
                 id="ramo"
                 autoplay
                 muted
-                loop
                 playsinline
                 poster="poster.png"
             >
@@ -237,11 +264,14 @@
             id="abrirCarta"
             class="boton-carta"
             aria-haspopup="dialog"
+            disabled
         >
             Tengo algo más para ti ✦
         </button>
 
     </main>
+
+    <!-- Carta con el cuento -->
 
     <dialog id="carta" aria-labelledby="tituloCarta">
 
@@ -295,7 +325,10 @@
         const abrir = document.getElementById("abrirCarta");
         const cerrar = document.getElementById("cerrarCarta");
 
+        // Reproducir la animación automáticamente
+
         function reproducirVideo() {
+
             video.muted = true;
 
             video.play()
@@ -305,27 +338,52 @@
                 .catch(() => {
                     reproducir.hidden = false;
                 });
+
         }
 
         reproducir.addEventListener("click", reproducirVideo);
 
+        // Mostrar el botón cuando termine la animación
+
+        video.addEventListener("ended", () => {
+
+            reproducir.hidden = true;
+            abrir.disabled = false;
+            abrir.classList.add("visible");
+
+        });
+
+        // Abrir la carta
+
         abrir.addEventListener("click", () => {
+
             carta.showModal();
             carta.scrollTop = 0;
+
         });
+
+        // Cerrar la carta
 
         cerrar.addEventListener("click", () => {
+
             carta.close();
+
         });
 
+        // Cerrar al tocar fuera de la carta
+
         carta.addEventListener("click", (evento) => {
+
             if (evento.target === carta) {
                 carta.close();
             }
+
         });
 
         carta.addEventListener("close", () => {
+
             abrir.focus();
+
         });
 
         reproducirVideo();
