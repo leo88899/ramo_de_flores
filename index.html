@@ -1,36 +1,336 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050505">
-<meta name="description" content="Una dedicatoria animada en arte ASCII.">
-<title>Te Amo Tres Millones</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#050505}
-body{height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden}
-main{position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);height:100%;display:grid;place-items:center}
-video{width:100%;height:100%;object-fit:contain;display:block}
-button{position:absolute;inset:0;margin:auto;width:68px;height:68px;border:1px solid #ffd1e5;border-radius:50%;background:#08070bd9;color:#ffe2f0;font-size:28px;cursor:pointer;display:grid;place-items:center}
-button[hidden]{display:none}
-button:focus-visible{outline:3px solid #fff;outline-offset:5px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te Amo Tres Millones</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #050505;
+            color: white;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .contenedor {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 15px;
+        }
+
+        .animacion {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .boton-carta {
+            background: #171018;
+            color: #ffdbeb;
+            border: 1px solid #ac718d;
+            border-radius: 8px;
+            padding: 13px 24px;
+            font-family: monospace;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .boton-carta:hover {
+            background: #321c2b;
+            box-shadow: 0 0 20px #e58aac55;
+        }
+
+        .boton-reproducir {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #171018;
+            color: #ffdbeb;
+            border: 1px solid #ac718d;
+            border-radius: 50%;
+            width: 65px;
+            height: 65px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        dialog {
+            width: 92%;
+            max-width: 590px;
+            max-height: 88dvh;
+            padding: 0;
+            border: none;
+            border-radius: 8px;
+            background: #fff9f1;
+            color: #48323f;
+            box-shadow: 0 0 40px #e58aac33;
+            overflow-y: auto;
+        }
+
+        dialog::backdrop {
+            background: rgba(4, 3, 12, 0.82);
+            backdrop-filter: blur(5px);
+        }
+
+        dialog[open] {
+            animation: abrirCarta 0.6s ease;
+        }
+
+        .carta {
+            position: relative;
+            padding: 32px;
+            border: 1px solid #d2acb8;
+            border-radius: 8px;
+            background:
+                radial-gradient(
+                    ellipse at top left,
+                    #f9e3e8,
+                    transparent 45%
+                ),
+                #fff9f1;
+        }
+
+        .cerrar {
+            position: sticky;
+            top: 0;
+            display: block;
+            margin-left: auto;
+            border: none;
+            background: #fff9f1;
+            color: #774b64;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .estrella {
+            text-align: center;
+            font-size: 45px;
+            color: #bc9255;
+            animation: brillar 2s infinite alternate;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: normal;
+            text-align: center;
+            color: #75475c;
+            margin: 10px 0 20px;
+        }
+
+        .linea {
+            width: 80px;
+            height: 1px;
+            background: #ca9aa9;
+            margin: 0 auto 25px;
+        }
+
+        p {
+            font-family: Georgia, serif;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .final {
+            text-align: center;
+            color: #b1804a;
+            font-size: 20px;
+            letter-spacing: 8px;
+        }
+
+        @keyframes abrirCarta {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes brillar {
+            from {
+                text-shadow: 0 0 5px #c6a36a;
+            }
+
+            to {
+                text-shadow: 0 0 20px #e9b75c;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .carta {
+                padding: 24px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            dialog[open],
+            .estrella {
+                animation: none;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<main aria-label="Ramo de flores animado con la dedicatoria Te Amo Tres Millones y dos corazones, rojo y azul">
-<video id="bouquet" autoplay muted loop playsinline preload="auto" poster="poster.png" aria-label="Animación de ramo de lirios y rosas con mariposa azul y corazones ASCII">
-<source src="ramo.mp4" type="video/mp4">
-Tu navegador no permite reproducir este video.
-</video>
-<button id="play" hidden aria-label="Reproducir animación">▶</button>
-</main>
-<script>
-const v=document.getElementById('bouquet'), b=document.getElementById('play');
-function play(){v.muted=true; v.play().then(()=>b.hidden=true).catch(()=>b.hidden=false);}
-b.addEventListener('click',play);
-v.addEventListener('playing',()=>b.hidden=true);
-v.addEventListener('error',()=>b.hidden=false);
-play();
-</script>
-</body></html>
+
+    <main class="contenedor">
+
+        <div class="animacion">
+
+            <video
+                id="ramo"
+                autoplay
+                muted
+                loop
+                playsinline
+                poster="poster.png"
+            >
+                <source src="ramo.mp4" type="video/mp4">
+            </video>
+
+            <button
+                id="reproducir"
+                class="boton-reproducir"
+                aria-label="Reproducir animación"
+                hidden
+            >
+                ▶
+            </button>
+
+        </div>
+
+        <button
+            id="abrirCarta"
+            class="boton-carta"
+            aria-haspopup="dialog"
+        >
+            Tengo algo más para ti ✦
+        </button>
+
+    </main>
+
+    <dialog id="carta" aria-labelledby="tituloCarta">
+
+        <article class="carta">
+
+            <button
+                id="cerrarCarta"
+                class="cerrar"
+                aria-label="Cerrar carta"
+            >
+                ×
+            </button>
+
+            <div class="estrella">✦</div>
+
+            <h1 id="tituloCarta">Un cuento para ti</h1>
+
+            <div class="linea"></div>
+
+            <p>
+                Había una vez, un chico nada especial que le gustaba mirar mucho el cielo, veía muchas estrellas pero no le daba importancia a ninguna, hasta que una noche encontró una estrella que llamó su atención
+            </p>
+
+            <p>
+                Al principio solo le parecía bonita, pero con el tiempo comenzó a esperar cada noche para volver a verla. Porque incluso en los días más obscuros ella lograba sacarle una sonrisa
+            </p>
+
+            <p>
+                Pero había un problema, la estrella ya iluminaba el cielo de alguien más.
+            </p>
+
+            <p>
+                El chico sabía que no podía pedirle que cambiara de cielo, así que se conformaba con disfrutar de su luz, aunque en el fondo deseaba poder tenerla un poquito más cerca.
+            </p>
+
+            <p>
+                Y aunque no sabía cuánto tiempo podría seguir viéndola, ni si algún día tendría la oportunidad de contemplarla más de cerca, había algo que agradecía. Y es que entre tantas estrellas que había visto pasar, tuvo la suerte de encontrar una que hizo que volviera a mirar al cielo con ilusión
+            </p>
+
+            <div class="final">· ✦ ·</div>
+
+        </article>
+
+    </dialog>
+
+    <script>
+
+        const video = document.getElementById("ramo");
+        const reproducir = document.getElementById("reproducir");
+        const carta = document.getElementById("carta");
+        const abrir = document.getElementById("abrirCarta");
+        const cerrar = document.getElementById("cerrarCarta");
+
+        function reproducirVideo() {
+            video.muted = true;
+
+            video.play()
+                .then(() => {
+                    reproducir.hidden = true;
+                })
+                .catch(() => {
+                    reproducir.hidden = false;
+                });
+        }
+
+        reproducir.addEventListener("click", reproducirVideo);
+
+        abrir.addEventListener("click", () => {
+            carta.showModal();
+            carta.scrollTop = 0;
+        });
+
+        cerrar.addEventListener("click", () => {
+            carta.close();
+        });
+
+        carta.addEventListener("click", (evento) => {
+            if (evento.target === carta) {
+                carta.close();
+            }
+        });
+
+        carta.addEventListener("close", () => {
+            abrir.focus();
+        });
+
+        reproducirVideo();
+
+    </script>
+
+</body>
+</html>
